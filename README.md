@@ -6,7 +6,7 @@ Normal mode uses upstream `arti-client` behavior. The supported shortened mode i
 
 ## Status
 
-- Built on Arti 2.8 (`arti-client` 0.48).
+- Built on Arti 2.9 (`arti-client` 0.49).
 - Normal mode: implemented and live-tested through Tor.
 - `short-2`: implemented as Guard -> Exit through the vendored circuit-manager patch; live SOCKS smoke test succeeds.
 - Bridges and pluggable transports through Arti's own `[bridges]` config. Shortened circuits do not work through a bridge (Tor exits refuse Bridge -> Exit streams), so with bridges ArtiHop always uses normal 3-hop circuits.
@@ -84,7 +84,7 @@ On Windows the binary links the C runtime statically (`.cargo/config.toml`), so 
 
 The vendored `tor-circmgr` is upstream's crate plus the ArtiHop patch. To move to a new Arti release: take the matching `tor-circmgr` from crates.io, re-apply the patch (`experimental_path.rs`, `pick_exit_path` in `path.rs`, `pick_path_for_current_mode` in `path/exitpath.rs`, and the three call sites in `usage.rs`), and bump the pinned `arti-client`, `tor-circmgr`, `tor-rtcompat` and `tor-socksproto` versions together.
 
-Arti 2.7 needed a vendored `saturating-time` with a Windows fix (its search for the earliest and latest `SystemTime` never ended there, so bootstrap hung at 100% CPU). `saturating-time` 0.6.0, which Arti 2.8 uses, has that fix, so the vendored copy is gone.
+Arti 2.7 needed a vendored `saturating-time` with a Windows fix (its search for the earliest and latest `SystemTime` never ended there, so bootstrap hung at 100% CPU). `saturating-time` 0.6.0, which Arti 2.8 and later use, has that fix, so the vendored copy is gone.
 
 ## Verification
 
